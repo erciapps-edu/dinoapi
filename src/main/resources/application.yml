@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: api-dinosaurios
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bd}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: ${DB_SCHEMA:dinosaruios}
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: ${JWT_ISSUER:AutenticacionJWTOracle}
