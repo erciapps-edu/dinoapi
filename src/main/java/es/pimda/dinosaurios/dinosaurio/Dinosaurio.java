@@ -5,19 +5,20 @@ import jakarta.persistence.*;
 import java.util.UUID;
 
 @Entity
-@Table(name = "\"Dinosaurios\"", schema = "dinosaruios")
+@Table(name = "Dinosaurios", schema = "dinosaurios")
 public class Dinosaurio {
+
   @Id
-  @Column(name = "\"Id\"", columnDefinition = "text", nullable = false)
+  @Column(name = "Id", nullable = false)
   private String id;
 
-  @Column(name = "\"Nombre\"", columnDefinition = "text", nullable = false)
+  @Column(name = "Nombre", nullable = false)
   private String nombre;
 
-  @Column(name = "\"Especie\"", columnDefinition = "text", nullable = false)
+  @Column(name = "Especie", nullable = false)
   private String especie;
 
-  @Column(name = "\"Peso\"", nullable = false)
+  @Column(name = "Peso", nullable = false)
   private Double peso;
 
   protected Dinosaurio() { }

@@ -1,21 +1,29 @@
+
 spring:
   application:
     name: api-dinosaurios
+
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/bd}
+    url: ${DB_URL:jdbc:postgresql://192.168.29.12:5432/dam}
     username: ${DB_USER:postgres}
     password: ${DB_PASSWORD:}
+
   jpa:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
     properties:
       hibernate:
-        default_schema: ${DB_SCHEMA:dinosaruios}
+        default_schema: dinosaurios
+        globally_quoted_identifiers: true
+
 server:
   port: ${PORT:8080}
   error:
     include-message: never
+
 app:
   jwt:
     secret: ${JWT_SECRET}
